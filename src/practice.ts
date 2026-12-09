@@ -51,3 +51,21 @@ console.log(item, { ...item, b: 3 });
 const scores = [10, 20, 30];
 
 const scoreSum = scores.reduce((sum, score) => sum + score, 0);
+
+// filter
+const ages = [5, 12, 20, 31];
+const adults = ages.filter((age) => age >= 18);
+console.log(adults);
+
+// 객체 배열
+const menuList = [
+    { name: '아메리카노', price: 3000 },
+    { name: '카페모카', price: 4000 },
+    { name: '자몽티', price: 4500 },
+];
+const search = menuList.filter((m) => m.name.includes('카'));
+const search2 = menuList.filter((m) => m.name.includes('')); // 빈 값일 땐 전체 출력
+const search3 = menuList.filter((m) => m.name.includes('아이스크림')); // 검색 조건에 없는 경우 빈 배열 출력
+console.log(search.map((m) => m.name));
+console.log(search2.map((m) => m.name));
+console.log(search3.map((m) => m.name));

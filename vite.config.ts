@@ -4,5 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss()],
+    server: {
+        proxy: {
+            // python 서버로 요청할 주소
+            '/api': 'http://127.0.0.1:8000',
+        },
+    },
 });
